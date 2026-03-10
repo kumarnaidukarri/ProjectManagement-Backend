@@ -19,7 +19,7 @@ i.e, request body -> middleware convert 'JSON' into 'Javascript Object'. */
 // Routes
 app.get("/test", (req, res) => {
   console.log("API test hitted");
-  res.send({success: true, message: "health check successful"});
+  res.send({ success: true, message: "health check successful" });
 });
 
 app.use("/products", productRouter);

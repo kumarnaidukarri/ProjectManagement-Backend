@@ -17,7 +17,7 @@ productRouter.get("/", getAllProducts);
 productRouter.post("/", addNewProduct);
 
 // Update a product
-productRouter.put("/:id", updateProduct);
+productRouter.patch("/:id", updateProduct);
 
 // Delete a product
 productRouter.delete("/:id", deleteProduct);

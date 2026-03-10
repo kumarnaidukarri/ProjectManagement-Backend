@@ -1,0 +1,45 @@
+setup:-
+npm run start : starts server
+npm run dev   : starts dev server. nodemon runs it with auto-reload.
+
+API End points :-
+
+Get:  http://localhost:5000/test
+      check if server is running or not.
+      {"success": true, "message": "health check successful"}
+
+Get: http://localhost:5000/products/
+     returns all products
+     { success: true, data: [
+       {_id: "69aebfcc9dde35a02d779155", name: "laptop", sku: "LAP001", price: 60000, quantity: 10,        category:"electronics", createdAt: "2026-03-09T12:40:44.496Z",updatedAt: "2026-03-09T12:42:06.136Z",__v: 0,},
+       {_id: "69aec1369dde35a02d77915f",name: "laptop",sku: "LAP002",price: 55000,quantity: 10,category: "electronics",__v:0,createdAt: "2026-03-09T12:46:46.720Z",updatedAt: "2026-03-09T12:46:46.720Z"}]
+     };
+
+
+POST: http://localhost:5000/products/
+     adds a new product to the database.
+     request body: { name: "laptop", sku: "LAP001", price: 60000, quantity: 10, category: "electronics" }
+     response: {"success": true,
+                "data": {"name": "mobile","sku": "LAP003", "price": 3000,"quantity": 2,"category": "electronics", "_id": "69afaf3928d83e89931b7337", "createdAt": "2026-03-10T05:42:17.096Z", "updatedAt": "2026-03-10T05:42:1096Z", "__v": 0}
+               }
+
+PATCH: http://localhost:5000/products/69aebfcc9dde35a02d779155
+      updates the product with the given id.
+      request body: { price: 65000, quantity: 8 }
+      response: {"success": true,
+                  "data": {"name": "laptop","sku": "LAP001", "price": 65000,"quantity": 8,"category": "electronics", "_id": "69aebfcc9dde35a02d779155", "createdAt": "2026-03-09T12:40:44.496Z", "updatedAt": "2026-03-09T12:42:06.136Z", "__v": 0}
+                }
+
+DELETE: http://localhost:5000/products/69aec0559dde35a02d77915a
+        deletes the product with the given id.
+        response: {"success": true, "message": "Product deleted successfully",
+         data: {"name": "laptop","sku": "LAP002", "price": 55000,"quantity": 10,"category": "electronics", "_id": "69aec0559dde35a02d77915a", "createdAt": "2026-03-09T12:46:46.720Z", "updatedAt": "2026-03-09T12:46:46.720Z", "__v": 0}
+        }
+
+POST:  http://localhost:5000/products/bulk-upload
+       uploads multiple products at once. By uploading a csv file.
+        request body: form-data with key "file" and value as csv file.
+        csv file format:
+        name,sku,price,quantity,category
+        laptop,LAP001,60000,10,electronics
+        mobile,LAP002,30000,20,electronics

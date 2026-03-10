@@ -32,6 +32,13 @@ const addNewProduct = async (req, res) => {
       return res.send({ success: false, message: "All fields are required" });
     }
 
+    // checks SKU already exists in DB .
+    const existingProduct = await productModel.findOne({ sku: sku });
+    if (existingProduct) {
+      return res.send({ success: false, message: "SKU must be unique" });
+    }
+
+    // add product to DB
     const product = await productModel.create({
       name,
       sku,
@@ -75,7 +82,11 @@ const deleteProduct = async (req, res) => {
 
     const deletedProduct = await productModel.findByIdAndDelete(id);
 
-    return res.json({ success: true, data: deletedProduct });
+    return res.json({
+      success: true,
+      message: "Product deleted successfully",
+      data: deletedProduct,
+    });
   } catch (err) {
     console.log(err);
     return res.send({ success: false, message: err.message });

@@ -1,9 +1,6 @@
 import mongoose from "mongoose";
 const { ObjectId } = mongoose.Schema.Types;
 
-// my modules
-import { categoriesArr } from "../utils/constants.js";
-
 const productSchema = new mongoose.Schema(
   {
     name: {
@@ -27,12 +24,7 @@ const productSchema = new mongoose.Schema(
       type: String,
       required: true,
       lowercase: true,
-      validate: {
-        validator: function (value) {
-          return categoriesArr.includes(value);
-        },
-        message: (props) => `${props.value} is not a valid category`,
-      },
+      trim: true,
     },
   },
   { timestamps: true },

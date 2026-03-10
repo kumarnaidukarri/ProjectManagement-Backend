@@ -3,7 +3,6 @@ import csvParser from "csv-parser";
 
 // my modules
 import productModel from "../models/product.js";
-import { categoriesArr } from "../utils/constants.js";
 
 /* Controller Functions */
 // Get all products
@@ -134,9 +133,6 @@ const bulkUploadProducts = async (req, res) => {
         if (isNaN(price)) errors.push("Invalid price");
         if (row.quantity && isNaN(Number(row.quantity)))
           errors.push("Invalid quantity");
-        if (!categoriesArr.includes(category?.trim().toLowerCase())) {
-          errors.push("Invalid category");
-        }
 
         if (errors.length > 0) {
           summary.failed++;
